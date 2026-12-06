@@ -32,7 +32,8 @@ export HISTFILE="$XDG_CACHE_HOME/.zsh-history"
 export HISTSIZE=100000
 export SAVEHIST=1000000
 
-export ANDROID_HOME="$XDG_DATA_HOME"/android/sdk
+export ANDROID_USER_HOME="$XDG_DATA_HOME"/android
+export ANDROID_HOME="$ANDROID_USER_HOME"/sdk
 export CARGO_HOME="$XDG_DATA_HOME"/cargo
 export CUDA_CACHE_PATH="$XDG_CACHE_HOME"/nv
 export CUDA_CACHE_PATH="$XDG_CACHE_HOME"/nv
@@ -43,6 +44,9 @@ export GNUPGHOME="$XDG_DATA_HOME"/gnupg
 export GOPATH="$XDG_DATA_HOME"/go
 export GTK2_RC_FILES="$XDG_CONFIG_HOME"/gtk-2.0/gtkrc
 export IPYTHONDIR="$XDG_CONFIG_HOME/ipython"
+export _JAVA_OPTIONS="-Djava.util.prefs.userRoot=$XDG_CONFIG_HOME/java -Djavafx.cachedir=$XDG_CACHE_HOME/openjfx"
+export JULIA_DEPOT_PATH="$XDG_DATA_HOME/julia:$JULIA_DEPOT_PATH"
+export KERAS_HOME="${XDG_STATE_HOME}/keras"
 export KDEHOME="$XDG_CONFIG_HOME"/kde
 export NDK_HOME="$ANDROID_HOME/ndk/27.0.12077973"
 export NODE_REPL_HISTORY="$XDG_CACHE_HOME/.node_repl_history"
