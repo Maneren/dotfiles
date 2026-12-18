@@ -41,17 +41,18 @@ zinit light-mode depth"1" for \
     zdharma-continuum/fast-syntax-highlighting \
     Aloxaf/fzf-tab \
     Magniquick/fzf-tab-source \
-    romkatv/powerlevel10k
+    romkatv/powerlevel10k \
+    mroth/evalcache
 
 zicompinit
 
 bindkey '^[[A' history-substring-search-up
 bindkey '^[[B' history-substring-search-down
 
-eval "$(fnm env --shell zsh)"
-eval "$(fnm completions --shell zsh)"
-eval "$(uv generate-shell-completion zsh)"
-eval "$(zoxide init zsh --cmd cd)"
+_evalcache fnm env --shell zsh
+_evalcache fnm completions --shell zsh
+_evalcache uv generate-shell-completion zsh
+_evalcache zoxide init zsh --cmd cd
 export GLOBALIAS_FILTER_VALUES=(cd)
 export LS_COLORS="$(vivid generate catppuccin-mocha)"
 
