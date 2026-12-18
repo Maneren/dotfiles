@@ -4,10 +4,6 @@ if which fish >/dev/null; then
     exec fish
 fi
 
-if [[ -r "$XDG_CACHE_HOME/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-  source "$XDG_CACHE_HOME/p10k-instant-prompt-${(%):-%n}.zsh"
-fi
-
 source "$ZDOTDIR"/env.zsh
 
 # custom aliases
@@ -41,7 +37,6 @@ zinit light-mode depth"1" for \
     zdharma-continuum/fast-syntax-highlighting \
     Aloxaf/fzf-tab \
     Magniquick/fzf-tab-source \
-    romkatv/powerlevel10k \
     mroth/evalcache
 
 zicompinit
@@ -64,4 +59,17 @@ zstyle ':fzf-tab:complete:cd:*' fzf-preview 'lsd --color=always -1 $realpath'
 zstyle ':fzf-tab:*' switch-group '<' '>'
 zstyle ':fzf-tab:complete:tldr:argument-1' fzf-preview 'tldr --color $word'
 
-source "$ZDOTDIR"/p10k.zsh
+zmodload zsh/datetime
+preexec() {
+    _cmd_start=$(( EPOCHREALTIME * 1000 ))
+}
+precmd() {
+  if [[ -n $_cmd_start ]]; then
+    export CMD_MS=$((int(EPOCHREALTIME * 1000 - _cmd_start)))
+    unset _cmd_start
+  else
+    unset CMD_MS
+  fi
+}
+
+_evalcache starship init zsh

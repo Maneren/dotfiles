@@ -36,12 +36,11 @@ config and mainly just for my own reference.
 - [ov](https://github.com/noborus/ov) - modern `less`
 - [pacseek](https://github.com/moson-mo/pacseek) - `pacman` TUI
 - [pkgtop](https://github.com/orhun/pkgtop) - TUI for package managers
-- [powerlevel10k](https://github.com/romkatv/powerlevel10k) - `zsh` prompt
 - [uv](https://github.com/astral-sh/uv) ([python](https://github.com/python/cpython), [poetry](https://github.com/python-poetry/poetry)) - Python tooling
 - [p7zip](https://github.com/p7zip-project/p7zip) - 7zip archiver
 - [ripgrep](https://github.com/BurntSushi/ripgrep) - modern `grep`
 - [screen-ocr](https://aur.archlinux.org/packages/screen-ocr) - OCR for screenshots
-- [starship](https://github.com/starship/starship) - `fish` prompt
+- [starship](https://github.com/starship/starship) - shell prompt
 - [tldr](https://github.com/tldr-pages/tldr) - simplified `man` with examples
 - [vivid](https://github.com/sharkdp/vivid) - `LS_COLORS` generator
 - [wezterm](https://github.com/wezterm/wezterm) - terminal emulator
