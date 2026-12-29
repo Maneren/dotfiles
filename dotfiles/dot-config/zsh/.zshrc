@@ -44,10 +44,9 @@ zicompinit
 bindkey '^[[A' history-substring-search-up
 bindkey '^[[B' history-substring-search-down
 
-_evalcache fnm env --shell zsh
-_evalcache fnm completions --shell zsh
 _evalcache uv generate-shell-completion zsh
 _evalcache zoxide init zsh --cmd cd
+_evalcache mise activate zsh
 export GLOBALIAS_FILTER_VALUES=(cd)
 export LS_COLORS="$(vivid generate catppuccin-mocha)"
 
