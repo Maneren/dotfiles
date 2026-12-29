@@ -16,9 +16,9 @@ My dotfiles repo for ZSH, Fish and various CLI tools based on [GNU Stow](https:/
 > Don't blindly install this! Read through the files and backup your original
 > dotfiles first. Especially the shell configuration files contain many options
 > specific to my system that can mess up your shell (e.g. `$PATH`) or even parts
-> of the DE if you have too different installation. Additionally, `zsh`, `fish`
-> and `nvim` will start automatically downloading plugins on the first startup;
-> review them as well.
+> of the DE if you have too different installation. Additionally, `zsh` and `nvim`
+> will start automatically downloading plugins on the first startup; review them
+> as well.
 
 ### Dotfiles
 

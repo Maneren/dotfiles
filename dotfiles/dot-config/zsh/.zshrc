@@ -1,9 +1,4 @@
-# if we have fish, run it
-if which fish >/dev/null; then
-    source "$ZDOTDIR"/env.zsh
-    exec fish
-fi
-
+# set up the environment
 source "$ZDOTDIR"/env.zsh
 
 # custom aliases
@@ -56,7 +51,7 @@ zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
 zstyle ':completion:*' menu no
 zstyle ':fzf-tab:complete:cd:*' fzf-preview 'lsd --color=always -1 $realpath'
 zstyle ':fzf-tab:*' switch-group '<' '>'
-zstyle ':fzf-tab:complete:tldr:argument-1' fzf-preview 'tldr --color $word'
+zstyle ':fzf-tab:complete:tldr:argument-1' fzf-preview 'tldr --color always $word'
 
 zmodload zsh/datetime
 preexec() {
@@ -64,7 +59,8 @@ preexec() {
 }
 precmd() {
   if [[ -n $_cmd_start ]]; then
-    export CMD_MS=$((int(EPOCHREALTIME * 1000 - _cmd_start)))
+    local CMD_MS_FLOAT=$((EPOCHREALTIME * 1000 - _cmd_start))
+    export CMD_MS=${CMD_MS_FLOAT%.*}
     unset _cmd_start
   else
     unset CMD_MS

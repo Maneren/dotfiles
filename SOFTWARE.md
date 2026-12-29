@@ -16,7 +16,6 @@ config and mainly just for my own reference.
 - [dotnet](https://github.com/dotnet/dotnet) - .NET CLI
 - [dua-cli](https://github.com/Byron/dua) - modern `du`
 - [fastfetch](https://github.com/fastfetch-cli/fastfetch) - system fetch
-- [fish](https://github.com/fish-shell/fish), ([fisher](https://github.com/jorgebucaran/fisher)) - Fish shell (with package manager)
 - [fd](https://github.com/sharkdp/fd) - modern `find`
 - [fnm](https://github.com/Schniz/fnm) ([node](https://github.com/nodejs/node), [pnpm](https://github.com/pnpm/pnpm)) - NodeJS tooling
 - [fzf](https://github.com/junegunn/fzf) - fuzzy finder
