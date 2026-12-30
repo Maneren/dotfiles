@@ -1,4 +1,5 @@
-#!/usr/bin/env bash
+#!/bin/sh
+# shellcheck shell=bash
 
 # aliases and functions shared between bash and zsh
 
@@ -85,11 +86,13 @@ gitc() {
 }
 
 bk() {
+    local file
     for file in "$@"; do
         cp -r "$file" "$file.bak"
     done
 }
 backup() {
+    local D file
     D=$(date +"%Y-%m-%d-%H-%M")
     for file in "$@"; do
         cp -r "$file" "$file.T.$D.bak"
@@ -98,13 +101,15 @@ backup() {
 }
 
 yy() {
-    local tmp
+    local tmp cwd
     tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
+    trap 'rm -f -- "$tmp"' EXIT INT TERM
     yazi "$@" --cwd-file="$tmp"
     if cwd="$(cat -- "$tmp")" && [ "$cwd" != "" ] && [ "$cwd" != "$PWD" ]; then
-        cd "$cwd" || return
+        cd "$cwd" || true
     fi
     rm -f -- "$tmp"
+    trap - EXIT INT TERM
 }
 
 watchpath() {

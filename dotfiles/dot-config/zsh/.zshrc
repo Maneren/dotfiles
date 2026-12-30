@@ -2,7 +2,7 @@
 source "$ZDOTDIR"/env.zsh
 
 # custom aliases
-source "$ZDOTDIR"/aliases.zsh
+source "$ZDOTDIR/aliases.zsh"
 
 ### Added by Zinit's installer
 source "$XDG_DATA_HOME/zinit/zinit.git/zinit.zsh"

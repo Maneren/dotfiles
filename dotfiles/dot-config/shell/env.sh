@@ -1,4 +1,5 @@
-#!/usr/bin/env bash
+#!/bin/sh
+# shellcheck shell=bash
 
 # environment shared between bash and zsh
 
@@ -9,7 +10,6 @@ export XDG_STATE_HOME="$HOME/.local/state"
 
 export LANG=en_US.UTF-8
 export LANGUAGE=en
-export LC_ALL=en_US.UTF-8
 export LC_CTYPE=en_US.UTF-8
 export LC_NUMERIC=en_US.UTF-8
 export LC_TIME=cs_CZ.UTF-8

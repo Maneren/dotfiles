@@ -1,13 +1,14 @@
 #!/bin/bash
 
+# shellcheck disable=SC1091
+source "${XDG_CONFIG_HOME:-$HOME/.config}/bash/env.bash"
+
 # If not running interactively, don't do anything
 case $- in
     *i*) ;;
     *) return ;;
 esac
 
-# shellcheck disable=SC1091
-source "${XDG_CONFIG_HOME:-$HOME/.config}/bash/env.bash"
 # shellcheck disable=SC1091
 source "${XDG_CONFIG_HOME:-$HOME/.config}/bash/aliases.bash"
 
